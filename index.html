@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Locker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Nunito Sans è il fallback web gratuito più simile ad Avenir Next.
+     Se sul dispositivo è installato Avenir Next LT Pro, viene usato quello. -->
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blu: #0047BB;          /* RGB 0-71-187 */
+    --blu-scuro: #00308a;
+    --blu-notte: #001e55;
+    --blu-chiaro: #2f6ad6;
+    --giallo: #EEDC00;       /* RGB 238-220-0 */
+    --giallo-scuro: #cdbd00;
+    --bianco: #ffffff;
+    --grigio-chiaro: #d4def2;
+    --ok: #2fbf71;
+    --ko: #ff5d5d;
+    --font: 'Avenir Next LT Pro', 'Avenir Next', 'Nunito Sans', 'Segoe UI', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--blu-notte);
+    color: var(--bianco);
+    font-family: var(--font);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-image:
+      repeating-linear-gradient(90deg, transparent 0 119px, rgba(255,255,255,.035) 119px 120px),
+      repeating-linear-gradient(0deg, transparent 0 119px, rgba(255,255,255,.035) 119px 120px);
+  }
+
+  .app { width: 100%; max-width: 560px; }
+
+  /* ---------- intestazione ---------- */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+  }
+  .brand {
+    font-weight: 900;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: 1.05rem;
+  }
+  .brand span { color: var(--giallo); }
+  .progress {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    color: var(--grigio-chiaro);
+  }
+
+  /* ---------- pannello ---------- */
+  .panel {
+    background: var(--blu);
+    border: 1px solid var(--blu-chiaro);
+    border-radius: 14px;
+    padding: 32px 28px;
+    box-shadow: 0 18px 50px rgba(0,15,50,.55);
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--blu-notte);
+    background: var(--giallo);
+    border-radius: 4px;
+    padding: 4px 9px;
+    margin-bottom: 16px;
+  }
+
+  h1, .question-text {
+    font-weight: 800;
+    font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+    line-height: 1.28;
+    margin-bottom: 22px;
+  }
+
+  p.lead {
+    color: var(--grigio-chiaro);
+    line-height: 1.55;
+    margin-bottom: 26px;
+    font-size: .95rem;
+  }
+
+  /* ---------- risposte ---------- */
+  .answers { display: grid; gap: 10px; margin-bottom: 24px; }
+
+  .answer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    background: var(--blu-scuro);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    color: var(--bianco);
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .answer:hover:not(:disabled) { background: #003a9e; }
+  .answer:focus-visible { outline: 3px solid var(--giallo); outline-offset: 2px; }
+  .answer.selected { border-color: var(--giallo); background: #003a9e; }
+  .answer:disabled { cursor: default; }
+  .answer.correct { border-color: var(--ok); background: rgba(47,191,113,.18); }
+  .answer.wrong { border-color: var(--ko); background: rgba(255,93,93,.18); }
+
+  .key {
+    flex: none;
+    width: 28px; height: 28px;
+    display: grid; place-items: center;
+    font-size: .78rem;
+    font-weight: 800;
+    border-radius: 6px;
+    background: var(--blu-notte);
+    color: var(--grigio-chiaro);
+  }
+  .answer.selected .key { background: var(--giallo); color: var(--blu-notte); }
+  .answer.correct .key { background: var(--ok); color: var(--blu-notte); }
+  .answer.wrong .key { background: var(--ko); color: var(--blu-notte); }
+
+  /* ---------- pulsanti ---------- */
+  .btn {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: .95rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 14px 26px;
+    cursor: pointer;
+    background: var(--giallo);
+    color: var(--blu-notte);
+    transition: transform .1s, background .15s;
+  }
+  .btn:hover:not(:disabled) { background: var(--giallo-scuro); }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  .btn:disabled { opacity: .35; cursor: not-allowed; }
+  .btn:focus-visible { outline: 3px solid var(--bianco); outline-offset: 2px; }
+
+  .feedback {
+    font-size: .88rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    margin-bottom: 18px;
+    min-height: 1.2em;
+  }
+  .feedback.ok { color: #7fe8b0; }
+  .feedback.ko { color: #ff9b9b; }
+
+  /* ---------- estrazione cella ---------- */
+  .draw-stage { text-align: center; }
+
+  .cell-display {
+    margin: 26px auto 10px;
+    width: 190px;
+    height: 150px;
+    border-radius: 12px;
+    background: linear-gradient(160deg, #1a55c4, #00308a);
+    border: 1px solid var(--blu-chiaro);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.15), 0 14px 34px rgba(0,15,50,.6);
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  /* maniglia dello sportello */
+  .cell-display::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 7px;
+    height: 38px;
+    border-radius: 4px;
+    background: var(--blu-notte);
+    box-shadow: inset 0 1px 2px rgba(0,0,30,.8), 0 1px 0 rgba(255,255,255,.12);
+  }
+
+  .cell-code {
+    font-size: 2.2rem;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--giallo);
+    text-shadow: 0 0 22px rgba(238,220,0,.5);
+  }
+  .cell-code.spinning { color: var(--grigio-chiaro); text-shadow: none; }
+
+  .cell-label {
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--grigio-chiaro);
+    margin-bottom: 24px;
+  }
+
+  .score-line {
+    color: var(--grigio-chiaro);
+    font-size: .9rem;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- partner ---------- */
+  .partners {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.18);
+  }
+  .partners-label {
+    display: block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--grigio-chiaro);
+    margin-bottom: 12px;
+  }
+  .partners-logos {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .partners-logos img {
+    height: 38px;
+    width: auto;
+    border-radius: 6px;
+  }
+  .partner-fallback {
+    font-weight: 800;
+    font-size: .9rem;
+    color: var(--blu-notte);
+    background: var(--bianco);
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">Quiz <span>Locker</span></div>
+    <div class="progress" id="progress"></div>
+  </div>
+  <div class="panel" id="panel"><!-- contenuto generato da JS --></div>
+</div>
+
+<script>
+/* =========================================================
+   CONFIGURAZIONE — modifica solo questa sezione
+   ========================================================= */
+
+// Quante domande sorteggiare dal pool
+const NUM_DOMANDE = 3;
+
+// Pool di 10 domande. "corretta" è l'indice della risposta giusta (0 = A, 1 = B, 2 = C).
+const DOMANDE = [
+  {
+    testo: "Cosa sono i locker automatici?",
+    risposte: ["Distributori di snack", "Armadietti per ritiro e deposito pacchi", "Cassette postali tradizionali"],
+    corretta: 1
+  },
+  {
+    testo: "Come si apre un locker per ritirare un pacco?",
+    risposte: ["Con una chiave fisica", "Con un codice o QR ricevuto", "Bussando allo sportello"],
+    corretta: 1
+  },
+  {
+    testo: "Quante persone possono usare lo stesso locker in un giorno?",
+    risposte: ["Una sola", "Più persone, a rotazione", "Solo il proprietario"],
+    corretta: 1
+  },
+  {
+    testo: "Si può ritirare un pacco senza operatore?",
+    risposte: ["No, serve sempre assistenza", "Sì, in autonomia", "Solo con prenotazione telefonica"],
+    corretta: 1
+  },
+  {
+    testo: "I locker aiutano a ridurre le code?",
+    risposte: ["Sì", "No", "Solo in alcuni casi"],
+    corretta: 0
+  },
+  {
+    testo: "Puoi usare i locker per restituire un pacco?",
+    risposte: ["Sì", "No", "Solo con autorizzazione speciale"],
+    corretta: 0
+  },
+  {
+    testo: "Qual è il vantaggio principale dei locker?",
+    risposte: ["Velocità e comodità", "Solo estetica", "Pubblicità"],
+    corretta: 0
+  },
+  {
+    testo: "Ricevi una notifica quando il pacco è pronto?",
+    risposte: ["Sì", "No", "Solo via telefono fisso"],
+    corretta: 0
+  },
+  {
+    testo: "I locker sono utili solo per e-commerce?",
+    risposte: ["Sì", "No, anche per negozi fisici", "Solo per aziende grandi"],
+    corretta: 1
+  },
+  {
+    testo: "Ti piacerebbe avere più locker vicino a te?",
+    risposte: ["Sì", "No"],
+    corretta: 0
+  },
+];
+
+// Celle del locker da cui sorteggiare (tutte, indipendentemente dallo stato)
+const CELLE = [
+  "A1", "A2", "A5", "A6",
+  "B1", "B2", "B5", "B6",
+  "C1", "C2", "C5", "C6",
+  "D1", "D2", "D5", "D6",
+  "E1", "E2", "E5", "E6",
+  "F1", "F2", "F6",
+  "G1", "G2", "G6",
+  "H1", "H2", "H6",
+  "I1", "I2", "I6",
+  "J6", "K6"
+];
+
+/* =========================================================
+   LOGICA — non serve modificare da qui in poi
+   ========================================================= */
+
+const panel = document.getElementById("panel");
+const progress = document.getElementById("progress");
+const LETTERE = ["A", "B", "C", "D"];
+
+let domandeEstratte = [];
+let indice = 0;
+let punteggio = 0;
+let selezione = null;
+
+function mescola(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function schermataIniziale() {
+  progress.textContent = "";
+  panel.innerHTML = `
+    <span class="badge">Pronti</span>
+    <h1>Rispondi a ${NUM_DOMANDE} domande, vinci una sorpresa da LockerItalia</h1>
+    <p class="lead">Verranno sorteggiate ${NUM_DOMANDE} domande dal pool. Alla fine il sistema estrarrà a caso una cella del locker.</p>
+    <button class="btn" id="start">Inizia</button>
+    <div class="partners">
+      <span class="partners-label">Powered by</span>
+      <div class="partners-logos">
+        <img src="logo-lockeritalia.png" alt="LockerItalia" onerror="this.outerHTML='<span class=\\'partner-fallback\\'>LockerItalia</span>'">
+        <img src="logo-poste.png" alt="Poste Italiane" onerror="this.outerHTML='<span class=\\'partner-fallback\\'>Poste Italiane</span>'">
+        <img src="logo-dhl.png" alt="DHL" onerror="this.outerHTML='<span class=\\'partner-fallback\\'>DHL</span>'">
+      </div>
+    </div>
+  `;
+  document.getElementById("start").addEventListener("click", avvia);
+}
+
+function avvia() {
+  domandeEstratte = mescola(DOMANDE).slice(0, NUM_DOMANDE);
+  indice = 0;
+  punteggio = 0;
+  mostraDomanda();
+}
+
+function mostraDomanda() {
+  selezione = null;
+  const d = domandeEstratte[indice];
+  progress.textContent = `DOMANDA ${indice + 1}/${NUM_DOMANDE}`;
+
+  panel.innerHTML = `
+    <span class="badge">Domanda ${indice + 1}</span>
+    <div class="question-text">${d.testo}</div>
+    <div class="answers" id="answers">
+      ${d.risposte.map((r, i) => `
+        <button class="answer" data-i="${i}">
+          <span class="key">${LETTERE[i]}</span><span>${r}</span>
+        </button>`).join("")}
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn" id="confirm" disabled>Conferma</button>
+  `;
+
+  const bottoni = [...panel.querySelectorAll(".answer")];
+  bottoni.forEach(b => b.addEventListener("click", () => {
+    bottoni.forEach(x => x.classList.remove("selected"));
+    b.classList.add("selected");
+    selezione = Number(b.dataset.i);
+    document.getElementById("confirm").disabled = false;
+  }));
+
+  document.getElementById("confirm").addEventListener("click", conferma);
+}
+
+function conferma() {
+  const d = domandeEstratte[indice];
+  const bottoni = [...panel.querySelectorAll(".answer")];
+  const feedback = document.getElementById("feedback");
+  const btn = document.getElementById("confirm");
+
+  bottoni.forEach(b => (b.disabled = true));
+  bottoni[d.corretta].classList.add("correct");
+
+  if (selezione === d.corretta) {
+    punteggio++;
+    feedback.textContent = "✔ RISPOSTA GIUSTA";
+    feedback.className = "feedback ok";
+  } else {
+    bottoni[selezione].classList.add("wrong");
+    feedback.textContent = `✘ RISPOSTA SBAGLIATA — era la ${LETTERE[d.corretta]}`;
+    feedback.className = "feedback ko";
+  }
+
+  const ultima = indice === domandeEstratte.length - 1;
+  btn.textContent = ultima ? "Estrai la cella" : "Prossima domanda";
+  btn.replaceWith(btn.cloneNode(true)); // rimuove il vecchio listener
+  document.getElementById("confirm").addEventListener("click", () => {
+    if (ultima) estrazione();
+    else { indice++; mostraDomanda(); }
+  });
+}
+
+function estrazione() {
+  progress.textContent = "ESTRAZIONE";
+  panel.innerHTML = `
+    <div class="draw-stage">
+      <span class="badge">Risultato</span>
+      <div class="score-line">Risposte corrette: ${punteggio}/${NUM_DOMANDE}</div>
+      <div class="question-text">Estrazione della cella…</div>
+      <div class="cell-display"><span class="cell-code spinning" id="cell">—</span></div>
+      <div class="cell-label">Cella assegnata</div>
+      <button class="btn" id="again" style="visibility:hidden">Rigioca</button>
+    </div>
+  `;
+
+  const cellEl = document.getElementById("cell");
+  const finale = CELLE[Math.floor(Math.random() * CELLE.length)];
+  const ridotta = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (ridotta) {
+    fineEstrazione(cellEl, finale);
+    return;
+  }
+
+  // effetto "slot machine": scorre celle a caso rallentando, poi si ferma
+  let passi = 0;
+  const totale = 22;
+  function tick() {
+    cellEl.textContent = CELLE[Math.floor(Math.random() * CELLE.length)];
+    passi++;
+    if (passi < totale) {
+      setTimeout(tick, 40 + passi * 12);
+    } else {
+      fineEstrazione(cellEl, finale);
+    }
+  }
+  tick();
+}
+
+function fineEstrazione(cellEl, finale) {
+  cellEl.textContent = finale;
+  cellEl.classList.remove("spinning");
+  const again = document.getElementById("again");
+  again.style.visibility = "visible";
+  again.addEventListener("click", schermataIniziale);
+}
+
+schermataIniziale();
+</script>
+</body>
+</html>
