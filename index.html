@@ -283,57 +283,172 @@
 // Quante domande sorteggiare dal pool
 const NUM_DOMANDE = 3;
 
-// Pool di 10 domande. "corretta" è l'indice della risposta giusta (0 = A, 1 = B, 2 = C).
+// Pool di 33 domande. "corretta" è l'indice della risposta giusta (0 = A, 1 = B, 2 = C, 3 = D).
 const DOMANDE = [
   {
-    testo: "Cosa sono i locker automatici?",
-    risposte: ["Distributori di snack", "Armadietti per ritiro e deposito pacchi", "Cassette postali tradizionali"],
-    corretta: 1
+    testo: "Qual è il principale vantaggio di installare un Locker di Locker Italia in un punto vendita?",
+    risposte: ["Limitare l'accesso ai clienti", "Ridurre gli orari di apertura del negozio", "Eliminare le vendite in negozio", "Offrire un servizio aggiuntivo e di valore ai clienti"],
+    corretta: 3
   },
   {
-    testo: "Come si apre un locker per ritirare un pacco?",
-    risposte: ["Con una chiave fisica", "Con un codice o QR ricevuto", "Bussando allo sportello"],
-    corretta: 1
+    testo: "In che modo un Locker di Locker Italia può contribuire ad aumentare il traffico nel punto vendita?",
+    risposte: ["Eliminando il personale di vendita", "Consentendo solo il ritiro dei pacchi", "I clienti che ritirano un pacco possono cogliere l'occasione per entrare nel negozio e fare acquisti", "Riducendo il numero di clienti presenti"],
+    corretta: 2
   },
   {
-    testo: "Quante persone possono usare lo stesso locker in un giorno?",
-    risposte: ["Una sola", "Più persone, a rotazione", "Solo il proprietario"],
-    corretta: 1
+    testo: "Quale beneficio offre un Locker di Locker Italia ai clienti?",
+    risposte: ["Obbligo di ritirare il pacco in orari prestabiliti", "Consegna solo a domicilio", "Ritiro esclusivamente con assistenza del personale", "Maggiore flessibilità nel ritiro dei pacchi in base alle proprie esigenze"],
+    corretta: 3
   },
   {
-    testo: "Si può ritirare un pacco senza operatore?",
-    risposte: ["No, serve sempre assistenza", "Sì, in autonomia", "Solo con prenotazione telefonica"],
-    corretta: 1
+    testo: "Perché un Locker di Locker Italia rappresenta un'opportunità per il punto vendita?",
+    risposte: ["Riduce l'assortimento disponibile", "Sostituisce completamente il personale", "Migliora i servizi offerti e contribuisce a differenziare il negozio dalla concorrenza", "Elimina le vendite tradizionali"],
+    corretta: 2
   },
   {
-    testo: "I locker aiutano a ridurre le code?",
-    risposte: ["Sì", "No", "Solo in alcuni casi"],
+    testo: "Quale valore aggiunge il servizio Locker di Locker Italia all'immagine del negozio?",
+    risposte: ["Riduce la visibilità del punto vendita", "Limita i servizi disponibili", "Rende il negozio meno accessibile", "Trasmette innovazione e attenzione ai nuovi bisogni dei clienti"],
+    corretta: 3
+  },
+  {
+    testo: "Quale valore rappresenta meglio Locker Italia?",
+    risposte: ["Esclusività del servizio", "Produzione di imballaggi", "Vendita al dettaglio", "Innovazione, semplicità e comodità per clienti e partner"],
+    corretta: 3
+  },
+  {
+    testo: "Quale impatto può avere il servizio Locker di Locker Italia sulla customer experience?",
+    risposte: ["Complica il ritiro degli ordini", "Riduce le opportunità di servizio", "Migliora la soddisfazione offrendo un servizio pratico, moderno e molto richiesto", "Aumenta i tempi di acquisto"],
+    corretta: 2
+  },
+  {
+    testo: "Perché un retailer potrebbe scegliere di collaborare con Locker Italia?",
+    risposte: ["Per ridurre gli spazi destinati ai clienti", "Per eliminare i servizi omnicanale", "Per ampliare i servizi offerti ai clienti e valorizzare il punto vendita", "Per limitare l'accesso al negozio"],
+    corretta: 2
+  },
+  {
+    testo: "Quale risultato può favorire la presenza di un Locker di Locker Italia all'interno o nelle vicinanze del negozio?",
+    risposte: ["Maggiore visibilità del punto vendita e nuove occasioni di contatto con i clienti", "Riduzione delle opportunità commerciali", "Diminuzione della frequentazione", "Eliminazione delle visite spontanee"],
     corretta: 0
   },
   {
-    testo: "Puoi usare i locker per restituire un pacco?",
-    risposte: ["Sì", "No", "Solo con autorizzazione speciale"],
+    testo: "Quale affermazione descrive meglio il valore del servizio Locker di Locker Italia?",
+    risposte: ["È utile solo per le consegne internazionali", "È un'alternativa destinata a sostituire completamente il negozio fisico", "È una soluzione innovativa che migliora l'esperienza del cliente e crea nuove opportunità per il retailer", "È un servizio pensato esclusivamente per le grandi aziende"],
+    corretta: 2
+  },
+  {
+    testo: "Qual è il principale servizio offerto da Locker Italia?",
+    risposte: ["Un marketplace online", "Un servizio di trasporto pubblico", "Un servizio di food delivery", "Una rete di Parcel Locker per il ritiro e la consegna dei pacchi"],
+    corretta: 3
+  },
+  {
+    testo: "Quale vantaggio offre la presenza di un Locker Italia presso un punto vendita?",
+    risposte: ["Limita gli acquisti", "Elimina il contatto con i clienti", "Riduce la visibilità del negozio", "Aumenta le occasioni di visita e rafforza l'offerta di servizi del negozio"],
+    corretta: 3
+  },
+  {
+    testo: "Perché un retailer può scegliere di ospitare un Locker Italia?",
+    risposte: ["Per eliminare il personale", "Per diminuire il numero di visitatori", "Per ridurre gli orari di apertura", "Per ampliare i servizi offerti e migliorare l'esperienza dei clienti"],
+    corretta: 3
+  },
+  {
+    testo: "Qual è uno degli obiettivi della rete Locker Italia?",
+    risposte: ["Rendere il ritiro dei pacchi sempre più vicino ai luoghi frequentati dalle persone", "Concentrarsi solo nei centri logistici", "Servire solo le aziende", "Operare esclusivamente nelle grandi città"],
     corretta: 0
   },
   {
-    testo: "Qual è il vantaggio principale dei locker?",
-    risposte: ["Velocità e comodità", "Solo estetica", "Pubblicità"],
-    corretta: 0
-  },
-  {
-    testo: "Ricevi una notifica quando il pacco è pronto?",
-    risposte: ["Sì", "No", "Solo via telefono fisso"],
-    corretta: 0
-  },
-  {
-    testo: "I locker sono utili solo per e-commerce?",
-    risposte: ["Sì", "No, anche per negozi fisici", "Solo per aziende grandi"],
+    testo: "Quale beneficio porta la collaborazione tra Locker Italia e un punto vendita?",
+    risposte: ["Elimina la necessità di visitare il negozio", "Rafforza il ruolo del negozio come punto di riferimento per servizi innovativi e di prossimità", "Limita l'accesso ai clienti", "Riduce i servizi disponibili"],
     corretta: 1
   },
   {
-    testo: "Ti piacerebbe avere più locker vicino a te?",
-    risposte: ["Sì", "No"],
+    testo: "Qual è una caratteristica distintiva di Locker Italia?",
+    risposte: ["È riservata esclusivamente agli ordini Amazon", "Serve solo spedizioni internazionali", "Può essere utilizzata da un solo corriere", "È una rete aperta che può essere utilizzata da diversi operatori logistici ed e-commerce"],
+    corretta: 3
+  },
+  {
+    testo: "Rispetto ai locker proprietari di alcuni operatori, il modello Locker Italia è pensato per:",
+    risposte: ["Servire un solo brand", "Sostituire il punto vendita", "Favorire un ecosistema multi-corriere e multi-e-commerce", "Gestire solo consegne alimentari"],
+    corretta: 2
+  },
+  {
+    testo: "Cosa significa che una rete di locker è \"multi-corriere\"?",
+    risposte: ["Che consegna solo nei weekend", "Che gestisce solo spedizioni espresse", "Che è riservata a un solo corriere", "Che può essere utilizzata da diversi corrieri aderenti al network"],
+    corretta: 3
+  },
+  {
+    testo: "Perché un modello aperto può essere interessante per un punto vendita?",
+    risposte: ["Perché amplia le opportunità di servizio verso clienti con esigenze di spedizione differenti", "Perché riduce il numero di clienti serviti", "Perché limita i servizi disponibili", "Perché elimina gli acquisti online"],
     corretta: 0
+  },
+  {
+    testo: "Perché un retailer potrebbe preferire una soluzione interoperabile?",
+    risposte: ["Per offrire un unico punto di ritiro utilizzabile da clienti di diversi operatori", "Per servire esclusivamente gli ordini di un singolo e-commerce", "Per eliminare i servizi omnicanale", "Per limitare il numero di spedizioni"],
+    corretta: 0
+  },
+  {
+    testo: "Da chi è nata Locker Italia?",
+    risposte: ["Dalla joint venture tra Poste Italiane e DHL eCommerce", "Da SDA e UPS", "Da InPost e BRT", "Da Amazon e GLS"],
+    corretta: 0
+  },
+  {
+    testo: "Qual è l'obiettivo dichiarato di Locker Italia nei prossimi anni?",
+    risposte: ["Installare 500 locker", "Installare locker solo negli aeroporti", "Operare esclusivamente nelle grandi città", "Realizzare una rete di 10.000 locker distribuiti sul territorio italiano"],
+    corretta: 3
+  },
+  {
+    testo: "Quale caratteristica rende unica la rete di Locker Italia?",
+    risposte: ["È riservata esclusivamente agli acquisti Amazon", "È dedicata solo ai resi", "È una rete aperta a più corrieri e operatori logistici", "È utilizzabile solo da Poste Italiane"],
+    corretta: 2
+  },
+  {
+    testo: "Secondo una recente indagine sui consumatori italiani, quale percentuale preferisce il ritiro presso locker o punti out-of-home rispetto alla consegna a domicilio?",
+    risposte: ["41%", "63%", "25%", "85%"],
+    corretta: 1
+  },
+  {
+    testo: "Qual è il motivo più apprezzato dagli utenti che scelgono il locker?",
+    risposte: ["Il costo del parcheggio", "La consegna a domicilio", "La flessibilità negli orari di ritiro", "La presenza del personale"],
+    corretta: 2
+  },
+  {
+    testo: "Dove gli italiani preferirebbero trovare un locker?",
+    risposte: ["Esclusivamente nelle stazioni ferroviarie", "Solo nei centri logistici", "Solo negli aeroporti", "Nei negozi di quartiere e presso i punti vendita"],
+    corretta: 3
+  },
+  {
+    testo: "Quale indicatore è più utile per misurare il successo di un locker installato presso un retailer?",
+    risposte: ["Il numero di dipendenti presenti", "Il numero di casse", "Il numero di ritiri effettuati e gli ingressi generati nel punto vendita", "La superficie del parcheggio"],
+    corretta: 2
+  },
+  {
+    testo: "Quale categoria di punti vendita registra il tasso di conversione più elevato tra ritiro del pacco e acquisto in negozio?",
+    risposte: ["Tutte registrano lo stesso tasso", "Negozi di animali", "Stazioni di servizio", "Supermercati"],
+    corretta: 3
+  },
+  {
+    testo: "Qual è il tasso di conversione medio registrato nei supermercati?",
+    risposte: ["50–30%", "75–50%", "80–60%", "Oltre il 90%"],
+    corretta: 2
+  },
+  {
+    testo: "Quale fascia di conversione caratterizza i negozi di animali?",
+    risposte: ["80–60%", "50–30%", "25–10%", "75–50%"],
+    corretta: 3
+  },
+  {
+    testo: "Quale categoria registra una conversione compresa tra il 50% e il 30%?",
+    risposte: ["Supermercati", "Farmacie", "Stazioni di servizio", "Negozi di animali"],
+    corretta: 2
+  },
+  {
+    testo: "Perché i supermercati e i retailer registrano generalmente un tasso di conversione più elevato?",
+    risposte: ["Perché il ritiro del pacco si integra facilmente con la spesa quotidiana", "Perché vendono solo prodotti online", "Perché il locker è utilizzato solo dai dipendenti", "Perché effettuano consegne a domicilio"],
+    corretta: 0
+  },
+  {
+    testo: "Quale dato dimostra meglio il valore commerciale di un Parcel Locker per un retailer?",
+    risposte: ["Il numero di scomparti del locker", "Il colore del locker", "Il numero di corrieri che utilizzano il locker", "La percentuale di clienti che, dopo il ritiro, effettuano un acquisto in negozio"],
+    corretta: 3
   },
 ];
 
